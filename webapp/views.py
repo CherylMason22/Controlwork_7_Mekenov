@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from webapp.models import GuestbookEntry
 from webapp.forms import SearchForm, GuestbookEntryForm
 
@@ -22,3 +22,15 @@ def entry_create_view(request):
     else:
         form = GuestbookEntryForm()
     return render(request, 'entry_create.html', {'form': form})
+
+
+def entry_edit_view(request, pk):
+    entry = get_object_or_404(GuestbookEntry, pk=pk)
+    if request.method == 'POST':
+        form = GuestbookEntryForm(request.POST, instance=entry)
+        if form.is_valid():
+            form.save()
+            return redirect('webapp:index')
+    else:
+        form = GuestbookEntryForm(instance=entry)
+    return render(request, 'entry_edit.html', {'form': form, 'entry': entry})

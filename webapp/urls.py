@@ -1,9 +1,10 @@
 from django.urls import path
-from webapp.views import index_view, entry_create_view
+from webapp.views import index_view, entry_create_view, entry_edit_view
 
 app_name = 'webapp'
 
 urlpatterns = [
     path('', index_view, name='index'),
-    path('add/', entry_create_view, name='entry_add'), 
+    path('add/', entry_create_view, name='entry_add'),
+    path('<int:pk>/edit/', entry_edit_view, name='entry_edit'),
 ]
