@@ -1,6 +1,9 @@
 {% extends 'base.html' %}
 {% block content %}
-<h1 class="mb-4 text-center fw-bold">Гостевая книга</h1>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold m-0">Гостевая книга</h1>
+    <a href="{% url 'webapp:entry_add' %}" class="btn btn-success"><i class="bi bi-plus-lg"></i> Добавить запись</a>
+</div>
 <form method="GET" class="row g-2 mb-4">
     <div class="col-9">
         {{ form.search }}
