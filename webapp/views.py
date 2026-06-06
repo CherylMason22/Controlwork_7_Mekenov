@@ -34,3 +34,16 @@ def entry_edit_view(request, pk):
     else:
         form = GuestbookEntryForm(instance=entry)
     return render(request, 'entry_edit.html', {'form': form, 'entry': entry})
+
+
+def entry_delete_view(request, pk):
+    entry = get_object_or_404(GuestbookEntry, pk=pk)
+    error = None
+    if request.method == 'POST':
+        email_confirm = request.POST.get('email_confirm')
+        if email_confirm == entry.author_email:
+            entry.delete()
+            return redirect('webapp:index')
+        else:
+            error = "Введен неверный email. Введите корректную почту для удаления"
+    return render(request, 'entry_delete.html', {'entry': entry, 'error': error})

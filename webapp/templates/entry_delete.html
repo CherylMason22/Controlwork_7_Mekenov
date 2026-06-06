@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm p-4 bg-white border border-danger">
+    <h2 class="mb-4 fw-bold text-danger">Предупреждение об удалении</h2>
+    <p class="fs-5">Вы уверены, что хотите безвозвратно удалить запись автора <strong>{{ entry.author_name }}</strong>?</p>
+    <div class="p-3 bg-light rounded-2 my-3 border-start border-3 border-secondary">
+        <p class="card-text text-dark m-0" style="white-space: pre-line;">{{ entry.text }}</p>
+    </div>
+    <form method="POST" class="mt-4">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label fw-semibold text-secondary">Для подтверждения введите email автора этой записи:</label>
+            <input type="email" name="email_confirm" class="form-control" placeholder="example@mail.com" required>
+            {% if error %}
+                <div class="text-danger small mt-2">
+                    <i class="bi bi-exclamation-triangle-fill"></i> {{ error }}
+                </div>
+            {% endif %}
+        </div>
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-danger px-4">Удалить</button>
+            <a href="{% url 'webapp:index' %}" class="btn btn-secondary px-4">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
